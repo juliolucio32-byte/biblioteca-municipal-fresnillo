@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Municipal Licenciado Genaro García - Fresnillo</title>
+    <!-- logo en la pestaña -->
+    <link rel="icon" href="FullLogo.jpg" type="image/jpeg">
+
+    <style>
+        body {
+            background-color: #f5f1eb;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333333;
+        }
+
+        /* barra de arriba */
+        .barra-arriba {
+            background-color: #ffffff;
+            padding: 15px;
+            border-bottom: 3px solid #a93226;
+            text-align: center;
+        }
+
+        .barra-arriba h1 {
+            color: #a93226;
+            margin: 5px 0;
+            font-size: 24px;
+        }
+
+        .menu-links a, .menu-links button {
+            background-color: #1b2631;
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .menu-links a:hover, .menu-links button:hover {
+            background-color: #a93226;
+        }
+
+        /* caja principal donde va todo */
+        .caja-principal {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 25px;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+        }
+
+        .titulo-seccion {
+            color: #d35400;
+            border-bottom: 2px solid #d35400;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        /* cajitas de colores para los talleres */
+        .caja-taller {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            cursor: pointer;
+        }
+
+        .caja-taller:hover {
+            opacity: 0.85;
+        }
+
+        /* caja del reloj y horario */
+        .caja-horario {
+            background-color: #f2d7d5;
+            padding: 15px;
+            border: 1px solid #e6b0aa;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .reloj-numeros {
+            font-size: 28px;
+            font-weight: bold;
+            color: #922b21;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .etiqueta-abierto {
+            background-color: green;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .etiqueta-cerrado {
+            background-color: red;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* caja de servicios */
+        .caja-servicio {
+            background-color: #faf8f5;
+            border-left: 5px solid #a93226;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* formulario */
+        input[type="text"], input[type="tel"], input[type="number"], select, textarea {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #999;
+            border-radius: 4px;
+        }
+
+        .boton-rojo {
+            background-color: #c0392b;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-right: 5px;
+            margin-bottom: 10px;
+        }
+
+        .boton-rojo:hover {
+            background-color: #922b21;
+        }
+
+        .boton-azul {
+            background-color: #1b2631;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-right: 5px;
+            margin-bottom: 10px;
+        }
+
+        .boton-azul:hover {
+            background-color: #2e4053;
+        }
+
+        /* ventanitas emergentes */
+        dialog {
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            width: 85%;
+            max-width: 550px;
+        }
+
+        .lista-libros {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .lista-libros li {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        footer {
+            background-color: #1b2631;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PARTE DE ARRIBA -->
+    <div class="barra-arriba">
+        <img src="FullLogo.jpg" alt="Logo" height="60">
+        <h1>BIBLIOTECA MUNICIPAL LICENCIADO GENARO GARCÍA</h1>
+        <p style="color: gray; margin-top: 0;">Fresnillo, Zacatecas • Desde 1941</p>
+        
+        <div class="menu-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#talleres">Talleres</a>
+            <a href="#servicios">Credencial y Servicios</a>
+            <a href="#preguntas">Preguntas</a>
+            <a href="#contacto">Contacto</a>
+            <!-- AQUÍ CAMBIAMOS EL BOTÓN PARA QUE VAYA A TU APARTADO/PHP -->
+            <a href="http://localhost/">Registro</a>
+            <button onclick="document.getElementById('ventana-catalogo').showModal()">Ver Catálogo de Libros</button>
+        </div>
+    </div>
+
+    <!-- CONTENIDO DE LA PAGINA -->
+    <div class="caja-principal" id="inicio">
+        
+        <h2>Bienvenidos al Acervo Central de Fresnillo</h2>
+        <p>
+            La Biblioteca Municipal Licenciado Genaro García es el espacio público de lectura más importante de Fresnillo, Zacatecas. Brindamos atención gratuita a estudiantes, investigadores y familias.
+        </p>
+        <center>
+            <img src="bib.jpg" alt="Foto de la biblioteca" style="width: 100%; max-width: 600px; border-radius: 8px; border: 1px solid #ccc;">
+        </center>
+
+        <!-- HORARIO Y RELOJ -->
+        <div class="caja-horario">
+            <h3>Horario de Atención <span id="estado-biblioteca" class="etiqueta-abierto">CARGANDO...</span></h3>
+            <p>Abrimos de <b>Lunes a Viernes de 9:00 am a 6:00 pm</b> (Sábados y domingos cerrado).</p>
+            
+            <div class="reloj-numeros">
+                <div id="hora-actual">00:00:00</div>
+                <div id="fecha-actual" style="font-size: 14px; color: #555; font-weight: normal;">Cargando fecha...</div>
+            </div>
+
+            <p><b>Dirección:</b> Calle Periodistas, 99040, Fresnillo, Zacatecas. 
+               <a href="https://maps.app.goo.gl/JoV1J11Pb9hgwRPp9" target="_blank" style="color: #922b21; font-weight: bold;">[Ver en Google Maps]</a>
+            </p>
+            <p><b>Teléfono:</b> <a href="tel:4938785482">493 878 5482</a></p>
+        </div>
+
+        <!-- TALLERES -->
+        <h2 class="titulo-seccion" id="talleres">Novedades y Talleres (Haz clic para ver horarios)</h2>
+        
+        <div class="caja-taller" style="background-color: #d4e6f1;" onclick="verInfoTaller('plastilina')">
+            <b>01. Taller de Plastilina (Infantil)</b> - <i>Haz clic aquí para ver más información</i>
+        </div>
+
+        <div class="caja-taller" style="background-color: #fef9e7;" onclick="verInfoTaller('musica')">
+            <b>02. Taller de Música</b> - <i>Haz clic aquí para ver más información</i>
+        </div>
+
+        <div class="caja-taller" style="background-color: #f9e79f;" onclick="verInfoTaller('braille')">
+            <b>03. Taller de Braille</b> - <i>Haz clic aquí para ver más información</i>
+        </div>
+
+        <!-- SERVICIOS Y CREDENCIAL -->
+        <h2 class="titulo-seccion" id="servicios">Servicios y Trámite de Credencial</h2>
+        
+        <div class="caja-servicio">
+            <h3>¿Cómo sacar mi credencial para llevarme libros?</h3>
+            <p>Con tu credencial te puedes llevar hasta 3 libros a tu casa por 7 días. Solo trae a recepción:</p>
+            <ul>
+                <li>Copia de tu INE (o credencial de la escuela si eres menor).</li>
+                <li>Comprobante de domicilio reciente.</li>
+                <li>2 fotografías tamaño infantil.</li>
+                <li>Si eres menor de edad, debe venir tu papá, mamá o tutor a firmar.</li>
+            </ul>
+        </div>
+
+        <div class="caja-servicio">
+            <h3>Sala de Cómputo e Internet Gratis</h3>
+            <p>Tenemos computadoras con internet gratis para que hagas tus tareas o investigaciones, y mesas con contactos para conectar tu laptop.</p>
+        </div>
+
+        <div class="caja-servicio">
+            <h3>Visitas Guiadas para Escuelas</h3>
+            <p>Si eres maestro, puedes traer a tu grupo de preescolar, primaria, secundaria o prepa. Llámanos al 493 878 5482 para apartar fecha.</p>
+        </div>
+
+        <!-- PREGUNTAS FRECUENTES -->
+        <h2 class="titulo-seccion" id="preguntas">Preguntas Frecuentes</h2>
+        
+        <details style="margin-bottom: 10px; padding: 10px; background: #f9f9f9; border: 1px solid #ddd;">
+            <summary style="font-weight: bold; cursor: pointer;">¿Cobran por entrar o por sacar la credencial?</summary>
+            <p>No, todo es 100% gratuito.</p>
+        </details>
+
+        <details style="margin-bottom: 10px; padding: 10px; background: #f9f9f9; border: 1px solid #ddd;">
+            <summary style="font-weight: bold; cursor: pointer;">¿Puedo pasar con mi mochila?</summary>
+            <p>Puedes pasar con tus libretas y laptop, pero las mochilas grandes se dejan encargadas en la entrada por seguridad.</p>
+        </details>
+
+        <details style="margin-bottom: 10px; padding: 10px; background: #f9f9f9; border: 1px solid #ddd;">
+            <summary style="font-weight: bold; cursor: pointer;">¿Qué hago si no alcanzo a terminar mi libro en 7 días?</summary>
+            <p>Puedes venir antes de que se venza o marcar por teléfono para renovar el préstamo una semana más.</p>
+        </details>
+
+        <!-- FORMULARIO DE CONTACTO -->
+        <h2 class="titulo-seccion" id="contacto">Buzón de Consultas / Pregunta por un libro</h2>
+        <form onsubmit="mandarFormulario(event)">
+            <label>Tu Nombre:</label><br>
+            <input type="text" id="nombre-usuario" placeholder="Escribe tu nombre" required><br>
+
+            <label>¿Qué necesitas?</label><br>
+            <select id="motivo-usuario">
+                <option value="libro">Preguntar si tienen un libro</option>
+                <option value="taller">Inscribirme a un taller</option>
+                <option value="visita">Agendar visita de escuela</option>
+                <option value="otro">Otra duda o sugerencia</option>
+            </select><br>
+
+            <label>Escribe el nombre del libro o tu mensaje:</label><br>
+            <textarea id="mensaje-usuario" rows="4" placeholder="Escribe aquí..." required></textarea><br>
+
+            <button type="submit" class="boton-rojo">Enviar Mensaje</button>
+        </form>
+
+        <p id="aviso-enviado" style="display: none; background: #d4efdf; color: green; padding: 10px; border-radius: 5px; font-weight: bold;">
+            ¡Listo! Tu mensaje se envió. También nos puedes marcar al 493 878 5482.
+        </p>
+
+    </div>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <p><b>Biblioteca Municipal Licenciado Genaro García</b></p>
+        <p>Calle Periodistas, 99040, Fresnillo, Zacatecas | Teléfono: 493 878 5482</p>
+        <p>Todos los libros y un lugar para ti • 2026</p>
+		<p><b>Conoce mas sobre mi el creador de esta pagina sigiendome en mi cuenta de intagram @c_.lucio</b></p>
+    </footer>
+
+    <!-- VENTANA DEL CATALOGO DE LIBROS -->
+    <dialog id="ventana-catalogo">
+        <h3>Catálogo de Libros Disponibles</h3>
+        <input type="text" id="caja-busqueda" placeholder="Escribe el nombre del libro o autor..." onkeyup="buscarLibro()">
+        
+        <div>
+            <b>Filtrar por tipo: </b>
+            <button onclick="filtrarTipo('todos')">Todos</button>
+            <button onclick="filtrarTipo('mexicana')">Novela Mexicana</button>
+            <button onclick="filtrarTipo('clasicos')">Clásicos</button>
+            <button onclick="filtrarTipo('cuentos')">Cuentos</button>
+        </div>
+
+        <ul class="lista-libros" id="mi-lista-libros">
+            <li data-tipo="mexicana"><b>Pedro Páramo</b> - Juan Rulfo (Novela Mexicana)</li>
+            <li data-tipo="mexicana"><b>Los de abajo</b> - Mariano Azuela (Novela Mexicana)</li>
+            <li data-tipo="mexicana"><b>El laberinto de la soledad</b> - Octavio Paz (Novela Mexicana)</li>
+            <li data-tipo="mexicana"><b>Como agua para chocolate</b> - Laura Esquivel (Novela Mexicana)</li>
+            <li data-tipo="mexicana"><b>Las batallas en el desierto</b> - José Emilio Pacheco (Novela Mexicana)</li>
+            <li data-tipo="clasicos"><b>Cien años de soledad</b> - Gabriel García Márquez (Clásicos)</li>
+            <li data-tipo="clasicos"><b>Don Quijote de la Mancha</b> - Miguel de Cervantes (Clásicos)</li>
+            <li data-tipo="clasicos"><b>Rayuela</b> - Julio Cortázar (Clásicos)</li>
+            <li data-tipo="cuentos"><b>Ficciones</b> - Jorge Luis Borges (Cuentos)</li>
+            <li data-tipo="cuentos"><b>El Aleph</b> - Jorge Luis Borges (Cuentos)</li>
+            <li data-tipo="cuentos"><b>Cuentos de la selva</b> - Horacio Quiroga (Cuentos)</li>
+            <li><strong>Conversación en La Catedral</strong> — Mario Vargas Llosa</li>
+            <li><strong>La colmena</strong> — Camilo José Cela</li>
+            <li><strong>Bodas de sangre</strong> — Federico García Lorca</li>
+            <li><strong>La casa de los espíritus</strong> — Isabel Allende</li>
+            <li><strong>San Manuel Bueno, mártir</strong> — Miguel de Unamuno</li>
+            <li><strong>La sombra del viento</strong> — Carlos Ruiz Zafón</li>
+            <li><strong>Los ríos profundos</strong> — José María Arguedas</li>
+            <li><strong>El túnel</strong> — Ernesto Sabato</li>
+            <li><strong>Las batallas en el desierto</strong> — José Emilio Pacheco</li>
+            <li><strong>La Vorágine</strong> — José Eustasio Rivera</li>
+            <li><strong>Marianela</strong> — Benito Pérez Galdós</li>
+            <li><strong>Los pasos perdidos</strong> — Alejo Carpentier</li>
+            <li><strong>Doña Bárbara</strong> — Rómulo Gallegos</li>
+            <li><strong>Crónica de una muerte anunciada</strong> — Gabriel García Márquez</li>
+            <li><strong>Niebla</strong> — Miguel de Unamuno</li>
+            <li><strong>La regenta</strong> — Leopoldo Alas «Clarín»</li>
+            <li><strong>Sobre héroes y tumbas</strong> — Ernesto Sabato</li>
+            <li><strong>El señor presidente</strong> — Miguel Ángel Asturias</li>
+            <li><strong>La fiesta del Chivo</strong> — Mario Vargas Llosa</li>
+            <li><strong>El beso de la mujer araña</strong> — Manuel Puig</li>
+            <li><strong>Balún Canán</strong> — Rosario Castellanos</li>
+            <li><strong>La invención de Morel</strong> — Adolfo Bioy Casares</li>
+            <li><strong>Lazarillo de Tormes</strong> — Anónimo</li>
+        </ul>
+
+        <button class="boton-rojo" onclick="document.getElementById('ventana-catalogo').close()">Cerrar ventana</button>
+    </dialog>
+
+    <!-- VENTANA DE LOS TALLERES -->
+    <dialog id="ventana-taller">
+        <h3 id="titulo-taller">Nombre del Taller</h3>
+        <p id="texto-taller">Aquí va la información del taller.</p>
+        <p style="background: #fcf3cf; padding: 10px;"><b>Inscripciones:</b> Pasa directamente a recepción de lunes a viernes de 9:00 a 18:00 hrs.</p>
+        <button class="boton-rojo" onclick="document.getElementById('ventana-taller').close()">Cerrar</button>
+    </dialog>
+
+    <!-- SCRIPTS DE JAVASCRIPT -->
+    <script>
+        // 1. Reloj y ver si esta abierto o cerrado
+        function moverReloj() {
+            var hoy = new Date();
+            var horas = hoy.getHours();
+            var minutos = hoy.getMinutes();
+            var segundos = hoy.getSeconds();
+            var dia = hoy.getDay();
+
+            if (horas < 10) horas = "0" + horas;
+            if (minutos < 10) minutos = "0" + minutos;
+            if (segundos < 10) segundos = "0" + segundos;
+
+            document.getElementById("hora-actual").innerHTML = horas + ":" + minutos + ":" + segundos;
+
+            var opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById("fecha-actual").innerHTML = hoy.toLocaleDateString('es-ES', opciones);
+
+            var etiqueta = document.getElementById("estado-biblioteca");
+            if (dia >= 1 && dia <= 5 && hoy.getHours() >= 9 && hoy.getHours() < 18) {
+                etiqueta.innerHTML = "ABIERTO AHORA";
+                etiqueta.className = "etiqueta-abierto";
+            } else {
+                etiqueta.innerHTML = "CERRADO AHORA";
+                etiqueta.className = "etiqueta-cerrado";
+            }
+        }
+        setInterval(moverReloj, 1000);
+        moverReloj();
+
+        // 2. Abrir ventana con info de cada taller
+        function verInfoTaller(cual) {
+            var titulo = document.getElementById("titulo-taller");
+            var texto = document.getElementById("texto-taller");
+
+            if (cual == "plastilina") {
+                titulo.innerHTML = "Taller de Plastilina (Infantil)";
+                texto.innerHTML = "Para niños y niñas. Hacemos figuras de cuentos y desarrollamos la creatividad. Horario: Martes y Jueves de 4:00 pm a 5:30 pm. Cupo limitado.";
+            }
+            if (cual == "musica") {
+                titulo.innerHTML = "Taller de Música";
+                texto.innerHTML = "Aprende ritmo y notas musicales básicas. Para niños y jóvenes. Horario: Miércoles de 4:00 pm a 5:30 pm.";
+            }
+            if (cual == "braille") {
+                titulo.innerHTML = "Taller de Lectura y Escritura Braille";
+                texto.innerHTML = "Abierto a todo el público que quiera aprender el sistema Braille para fomentar la inclusión. Horario: Viernes de 11:00 am a 1:00 pm.";
+            }
+
+            document.getElementById("ventana-taller").showModal();
+        }
+
+        // 3. Buscar libro en el catalogo
+        function buscarLibro() {
+            var texto = document.getElementById("caja-busqueda").value.toLowerCase();
+            var lista = document.getElementById("mi-lista-libros").getElementsByTagName("li");
+
+            for (var i = 0; i < lista.length; i++) {
+                var contenido = lista[i].textContent.toLowerCase();
+                if (contenido.indexOf(texto) > -1) {
+                    lista[i].style.display = "";
+                } else {
+                    lista[i].style.display = "none";
+                }
+            }
+        }
+
+        // 4. Filtrar por botones en el catalogo
+        function filtrarTipo(tipo) {
+            var lista = document.getElementById("mi-lista-libros").getElementsByTagName("li");
+            for (var i = 0; i < lista.length; i++) {
+                if (tipo == "todos") {
+                    lista[i].style.display = "";
+                } else {
+                    if (lista[i].getAttribute("data-tipo") == tipo) {
+                        lista[i].style.display = "";
+                    } else {
+                        lista[i].style.display = "none";
+                    }
+                }
+            }
+        }
+
+        // 5. Simular envio del formulario de consultas
+        function mandarFormulario(e) {
+            e.preventDefault();
+            document.getElementById("aviso-enviado").style.display = "block";
+            document.getElementById("nombre-usuario").value = "";
+            document.getElementById("mensaje-usuario").value = "";
+        }
+    </script>
+
+</body>
+</html>
